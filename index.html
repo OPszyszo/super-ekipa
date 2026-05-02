@@ -37,7 +37,6 @@
             overflow-x: hidden;
         }
 
-        /* Dekoracyjne tło */
         body::before {
             content: '';
             position: fixed;
@@ -77,33 +76,18 @@
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes pulse {
-            0%,
-            100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.04);
-            }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
         }
 
         @keyframes shimmer {
-            0% {
-                background-position: -200% center;
-            }
-            100% {
-                background-position: 200% center;
-            }
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
         }
 
         .header {
@@ -224,6 +208,22 @@
         .btn-login:active {
             transform: scale(0.97);
             box-shadow: 0 4px 12px rgba(200, 140, 0, 0.3);
+        }
+
+        .btn-topka {
+            background: linear-gradient(135deg, #fff3c4, #ffe082);
+            color: #5c3d0e;
+            border: 2px solid #d4a017;
+            margin-top: 12px;
+            box-shadow: 0 4px 10px rgba(180, 120, 0, 0.15);
+            font-weight: 700;
+        }
+
+        .btn-topka:hover {
+            background: linear-gradient(135deg, #ffe69b, #ffd54f);
+            border-color: #b8860b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(180, 120, 0, 0.3);
         }
 
         .error-msg {
@@ -372,24 +372,12 @@
             color: #fff;
         }
 
-        .game-icon.minecraft {
-            background: #5a3e1b;
-        }
-        .game-icon.fortnite {
-            background: #6c3c9c;
-        }
-        .game-icon.roblox {
-            background: #d32f2f;
-        }
-        .game-icon.gta {
-            background: #1b5e20;
-        }
-        .game-icon.cs {
-            background: #37474f;
-        }
-        .game-icon.lol {
-            background: #c7923e;
-        }
+        .game-icon.minecraft { background: #5a3e1b; }
+        .game-icon.fortnite { background: #6c3c9c; }
+        .game-icon.roblox { background: #d32f2f; }
+        .game-icon.gta { background: #1b5e20; }
+        .game-icon.cs { background: #37474f; }
+        .game-icon.lol { background: #c7923e; }
 
         .game-name {
             font-weight: 700;
@@ -439,28 +427,12 @@
             letter-spacing: 0.3px;
         }
 
-        /* Responsive */
         @media (max-width: 480px) {
-            .container {
-                padding: 25px 18px;
-                border-radius: 18px;
-            }
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            .money-amount {
-                font-size: 1.5rem;
-            }
-            .game-item {
-                padding: 10px 14px;
-                gap: 10px;
-            }
-            .game-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-                border-radius: 10px;
-            }
+            .container { padding: 25px 18px; border-radius: 18px; }
+            .header h1 { font-size: 1.8rem; }
+            .money-amount { font-size: 1.5rem; }
+            .game-item { padding: 10px 14px; gap: 10px; }
+            .game-icon { width: 40px; height: 40px; font-size: 1.2rem; border-radius: 10px; }
         }
     </style>
 </head>
@@ -511,16 +483,17 @@
             <!-- KASA -->
             <div class="money-box">
                 <div class="money-label">💰 Stan konta</div>
-                <div class="money-amount" id="moneyDisplay">0,00 <span>zł</span></div>
+                <div class="money-amount" id="moneyDisplay">1 250,00 <span>zł</span></div>
             </div>
 
             <!-- LISTA GIER -->
             <div class="games-section">
                 <h3>🎮 Twoje gry</h3>
-                <ul class="games-list" id="gamesList">
-                    <!-- Dynamicznie generowane -->
-                </ul>
+                <ul class="games-list" id="gamesList"></ul>
             </div>
+
+            <!-- PRZYCISK DO TOP 10 KASA -->
+            <button class="btn btn-topka" id="btnTopka">🏆 Top 10 Kasa</button>
 
             <button class="btn-logout" id="btnLogout">🚪 Wyloguj się</button>
             <p class="footer-note">Kliknij w grę, aby przejść do jej strony</p>
@@ -529,16 +502,13 @@
 
     <script>
         (function() {
-            // ============ DANE ============
             const CREDENTIALS = {
                 username: 'test',
                 password: 'test',
             };
 
-            // Stan konta w PLN
             let playerMoney = 1250.00;
 
-            // Lista gier – każda ma nazwę, ikonę, klasę CSS i plik docelowy
             const games = [
                 { name: 'Minecraft', icon: '⛏️', cssClass: 'minecraft', file: 'minecraft.html' },
                 { name: 'Fortnite', icon: '🎯', cssClass: 'fortnite', file: 'fortnite.html' },
@@ -548,7 +518,6 @@
                 { name: 'League of Legends', icon: '⚔️', cssClass: 'lol', file: 'league-of-legends.html' },
             ];
 
-            // ============ ELEMENTY DOM ============
             const loginSection = document.getElementById('loginSection');
             const profileSection = document.getElementById('profileSection');
             const loginForm = document.getElementById('loginForm');
@@ -558,10 +527,10 @@
             const moneyDisplay = document.getElementById('moneyDisplay');
             const gamesList = document.getElementById('gamesList');
             const btnLogout = document.getElementById('btnLogout');
+            const btnTopka = document.getElementById('btnTopka');
             const usernameInput = document.getElementById('username');
             const passwordInput = document.getElementById('password');
 
-            // ============ FUNKCJE ============
             function formatMoney(amount) {
                 return amount.toLocaleString('pl-PL', {
                     minimumFractionDigits: 2,
@@ -582,15 +551,13 @@
                     li.setAttribute('tabindex', '0');
                     li.title = `Przejdź do ${game.name}`;
                     li.innerHTML = `
-                                <div class="game-icon ${game.cssClass}">${game.icon}</div>
-                                <span class="game-name">${game.name}</span>
-                                <span class="game-arrow">➤</span>
-                            `;
-                    // Kliknięcie przenosi do pliku gry
+                        <div class="game-icon ${game.cssClass}">${game.icon}</div>
+                        <span class="game-name">${game.name}</span>
+                        <span class="game-arrow">➤</span>
+                    `;
                     li.addEventListener('click', () => {
                         window.location.href = game.file;
                     });
-                    // Obsługa klawiatury
                     li.addEventListener('keydown', (e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
@@ -608,9 +575,6 @@
                 avatarLetter.textContent = username.charAt(0).toUpperCase();
                 updateMoneyDisplay();
                 renderGames();
-                // Dodajemy losową kasę dla urozmaicenia (opcjonalnie)
-                // playerMoney = Math.floor(Math.random() * 5000) + 500;
-                // updateMoneyDisplay();
             }
 
             function showLogin() {
@@ -629,13 +593,11 @@
 
                 if (user === CREDENTIALS.username && pass === CREDENTIALS.password) {
                     errorMsg.textContent = '';
-                    // Sukces – pokaż profil
                     showProfile(user);
                 } else {
                     errorMsg.textContent = '❌ Nieprawidłowy użytkownik lub hasło!';
-                    // Potrząśnij formularzem
                     loginForm.style.animation = 'none';
-                    loginForm.offsetHeight; // reflow
+                    loginForm.offsetHeight;
                     loginForm.style.animation = 'shake 0.5s ease';
                 }
             }
@@ -646,36 +608,36 @@
                 }
             }
 
-            // Animacja shake
+            // Przekierowanie do rankingu Top 10 Kasa
+            btnTopka.addEventListener('click', () => {
+                window.location.href = 'topka.html';
+            });
+
             const shakeKeyframes = `
-                        @keyframes shake {
-                            0%, 100% { transform: translateX(0); }
-                            15% { transform: translateX(-8px); }
-                            30% { transform: translateX(8px); }
-                            45% { transform: translateX(-6px); }
-                            60% { transform: translateX(6px); }
-                            75% { transform: translateX(-3px); }
-                            90% { transform: translateX(3px); }
-                        }
-                    `;
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    15% { transform: translateX(-8px); }
+                    30% { transform: translateX(8px); }
+                    45% { transform: translateX(-6px); }
+                    60% { transform: translateX(6px); }
+                    75% { transform: translateX(-3px); }
+                    90% { transform: translateX(3px); }
+                }
+            `;
             const styleSheet = document.createElement('style');
             styleSheet.textContent = shakeKeyframes;
             document.head.appendChild(styleSheet);
 
-            // ============ EVENT LISTENERS ============
             loginForm.addEventListener('submit', handleLogin);
             btnLogout.addEventListener('click', handleLogout);
 
-            // ============ INICJALIZACJA ============
-            // Na start pokazujemy login
             showLogin();
-            // Fokus na pole użytkownika
             setTimeout(() => usernameInput.focus(), 300);
 
             console.log('🎮 Super Ekipa 6 – gotowe!');
             console.log('👤 Login: test | 🔒 Hasło: test');
             console.log('💰 Stan konta: ' + formatMoney(playerMoney) + ' zł');
-            console.log('🎯 Gry:', games.map(g => g.name).join(', '));
+            console.log('🏆 Przycisk "Top 10 Kasa" prowadzi do topka.html');
         })();
     </script>
 </body>
